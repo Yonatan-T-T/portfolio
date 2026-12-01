@@ -36,7 +36,7 @@ export function Navbar() {
         "sticky top-0 z-40 w-full transition-all duration-300",
         scrolled
           ? "border-b border-border/80 bg-background/80 backdrop-blur-xl shadow-sm"
-          : "bg-transparent border-b border-transparent"
+          : "bg-transparent border-b border-transparent",
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">

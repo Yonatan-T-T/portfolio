@@ -78,7 +78,11 @@ export function ExperienceSection() {
 
                   <div className="mt-5 flex flex-wrap gap-1.5 pt-4 border-t border-border/70">
                     {exp.stack.map((tech) => (
-                      <Badge key={tech} variant="outline" className="font-mono text-[11px]">
+                      <Badge
+                        key={tech}
+                        variant="outline"
+                        className="font-mono text-[11px]"
+                      >
                         {tech}
                       </Badge>
                     ))}

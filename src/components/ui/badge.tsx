@@ -20,9 +20,8 @@ export function Badge({
           "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25",
         variant === "outline" &&
           "border border-border text-muted-foreground bg-transparent",
-        variant === "subtle" &&
-          "bg-foreground/5 text-muted-foreground",
-        className
+        variant === "subtle" && "bg-foreground/5 text-muted-foreground",
+        className,
       )}
       {...props}
     />

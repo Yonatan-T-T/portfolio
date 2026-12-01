@@ -158,7 +158,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </h4>
                 <div className="mt-2.5 flex flex-wrap gap-1.5">
                   {project.techStack.map((tech) => (
-                    <Badge key={tech} variant="outline" className="font-mono text-xs">
+                    <Badge
+                      key={tech}
+                      variant="outline"
+                      className="font-mono text-xs"
+                    >
                       {tech}
                     </Badge>
                   ))}

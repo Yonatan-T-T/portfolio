@@ -67,7 +67,7 @@ export function ProjectsSection() {
                     "rounded-lg px-3 py-1.5 text-xs font-medium transition-all",
                     active
                       ? "bg-emerald-500 text-slate-950 shadow-sm"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted/60",
                   )}
                 >
                   {category}
@@ -117,7 +117,11 @@ export function ProjectsSection() {
 
                   <div className="mt-5 flex flex-wrap gap-1.5">
                     {featured.techStack.map((tech) => (
-                      <Badge key={tech} variant="outline" className="font-mono text-[11px]">
+                      <Badge
+                        key={tech}
+                        variant="outline"
+                        className="font-mono text-[11px]"
+                      >
                         {tech}
                       </Badge>
                     ))}
@@ -182,7 +186,10 @@ export function ProjectsSection() {
                       <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/25 bg-emerald-500/10 text-emerald-500">
                         <FolderGit2 className="h-4 w-4" />
                       </span>
-                      <Badge variant="outline" className="font-mono text-[11px]">
+                      <Badge
+                        variant="outline"
+                        className="font-mono text-[11px]"
+                      >
                         {project.category}
                       </Badge>
                     </div>

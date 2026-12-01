@@ -28,7 +28,9 @@ const contactSchema = z.object({
 type ContactFormValues = z.infer<typeof contactSchema>;
 
 export function ContactSection() {
-  const [copiedField, setCopiedField] = useState<"email" | "phone" | null>(null);
+  const [copiedField, setCopiedField] = useState<"email" | "phone" | null>(
+    null,
+  );
   const [submitted, setSubmitted] = useState(false);
 
   const {
@@ -53,7 +55,7 @@ export function ContactSection() {
   const onSubmit = (data: ContactFormValues) => {
     const mailtoSubject = encodeURIComponent(data.subject);
     const mailtoBody = encodeURIComponent(
-      `Hi Yonatan,\n\n${data.message}\n\nBest,\n${data.name} (${data.email})`
+      `Hi Yonatan,\n\n${data.message}\n\nBest,\n${data.name} (${data.email})`,
     );
     window.location.href = `mailto:${PROFILE.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
     setSubmitted(true);
@@ -80,7 +82,8 @@ export function ContactSection() {
                 Direct Channels
               </h3>
               <p className="mt-1.5 text-sm text-muted-foreground">
-                Reach out directly via email or phone, or explore my code on GitHub.
+                Reach out directly via email or phone, or explore my code on
+                GitHub.
               </p>
 
               <div className="mt-6 space-y-3">

@@ -14,7 +14,11 @@ export interface ProjectCaseStudy {
   slug: string;
   title: string;
   subtitle: string;
-  category: "Enterprise" | "Full-Stack .NET" | "Next.js / AI" | "FinTech & Auctions";
+  category:
+    | "Enterprise"
+    | "Full-Stack .NET"
+    | "Next.js / AI"
+    | "FinTech & Auctions";
   status: string;
   timeframe: string;
   featured?: boolean;
@@ -81,7 +85,13 @@ export const EXPERIENCES: ExperienceItem[] = [
       "Optimized complex UI workflows with Tailwind CSS for clarity and speed.",
       "Led comprehensive testing and secure deployment of public-facing court portals.",
     ],
-    stack: ["React", "TypeScript", "Tailwind CSS", "Cross-Agency APIs", "Testing"],
+    stack: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Cross-Agency APIs",
+      "Testing",
+    ],
   },
   {
     id: "systems-edge",
@@ -96,7 +106,13 @@ export const EXPERIENCES: ExperienceItem[] = [
       "Built structured financial reporting interfaces aligned with real accounting controls.",
       "Implemented secure, complex API integrations for high-integrity financial operations.",
     ],
-    stack: ["React", "TypeScript", "Tailwind CSS", "Financial Dashboards", "REST APIs"],
+    stack: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Financial Dashboards",
+      "REST APIs",
+    ],
   },
   {
     id: "eth-switch",
@@ -148,7 +164,10 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "E2E Testing",
     ],
     diagramNodes: [
-      { label: "Public Court Portal", detail: "Citizen & stakeholder access" },
+      {
+        label: "Public & Court Portal",
+        detail: "Citizen & stakeholder access",
+      },
       { label: "iccms-apps", detail: "React + TS + Tailwind UI" },
       { label: "iccms-services", detail: "Case & ERMS orchestration" },
       { label: "Cross-Agency APIs", detail: "Secure external integrations" },
@@ -158,7 +177,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     id: "sms-lms",
     slug: "school-management-system",
     title: "School Management System & Financial Ledger",
-    subtitle: "Dual-Portal Monorepo (Staff & Student) + .NET 9 Clean Architecture",
+    subtitle:
+      "Dual-Portal Monorepo (Staff & Student) + .NET 9 Clean Architecture",
     category: "Full-Stack .NET",
     status: "Full-Stack Monorepo",
     timeframe: "Personal Project",
@@ -196,7 +216,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     id: "lumina-beauty",
     slug: "lumina-beauty-ecommerce",
     title: "Lumina Beauty — E-Commerce & Inventory Platform",
-    subtitle: "Luxury Cosmetics Storefront, Supply Chain Audit & Profit Analytics",
+    subtitle:
+      "Luxury Cosmetics Storefront, Supply Chain Audit & Profit Analytics",
     category: "Full-Stack .NET",
     status: "Full-Stack + Open Source",
     timeframe: "Personal Project",
@@ -313,22 +334,26 @@ export const PROJECTS: ProjectCaseStudy[] = [
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     title: "Programming",
-    description: "Strongly-typed application logic, enterprise backends, and relational querying.",
+    description:
+      "Strongly-typed application logic, enterprise backends, and relational querying.",
     items: ["TypeScript", "JavaScript", "C#", "SQL", "Java", "C++"],
   },
   {
     title: "Frontend",
-    description: "Responsive, accessible interfaces and complex state-driven enterprise portals.",
+    description:
+      "Responsive, accessible interfaces and complex state-driven enterprise portals.",
     items: ["React", "HTML5 / CSS3", "Tailwind CSS", "Redux"],
   },
   {
     title: "DevOps & Cloud",
-    description: "Version control, cloud hosting, and automated delivery workflows.",
+    description:
+      "Version control, cloud hosting, and automated delivery workflows.",
     items: ["Git", "Azure", "CI/CD Pipelines"],
   },
   {
     title: "Practices",
-    description: "Disciplined engineering standards from planning through production.",
+    description:
+      "Disciplined engineering standards from planning through production.",
     items: ["Agile / Scrum", "Unit / E2E Testing", "Code Optimization"],
   },
 ];
@@ -338,13 +363,15 @@ export const EDUCATION: EducationItem[] = [
     degree: "Bachelor of Science in Software Engineering (BSSE)",
     institution: "HiLCoE School of Computer Science and Technology",
     period: "Feb 2021 – Feb 2025",
-    focus: "Software architecture, algorithms, databases, and full-stack systems engineering.",
+    focus:
+      "Software architecture, algorithms, databases, and full-stack systems engineering.",
   },
   {
     degree: "Bachelor of Arts in Accounting (BA)",
     institution: "St. Mary’s University",
     period: "Jan 2022 – Nov 2026",
-    focus: "Financial accounting, auditing principles, budgeting, and regulatory controls.",
+    focus:
+      "Financial accounting, auditing principles, budgeting, and regulatory controls.",
   },
 ];
 

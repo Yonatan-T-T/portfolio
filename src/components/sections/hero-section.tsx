@@ -23,7 +23,11 @@ export function HeroSection() {
       : {
           initial: { opacity: 0, y: 18 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] as const },
+          transition: {
+            duration: 0.5,
+            delay,
+            ease: [0.22, 1, 0.36, 1] as const,
+          },
         };
 
   return (
@@ -48,7 +52,9 @@ export function HeroSection() {
             <motion.div {...fadeUp(0)}>
               <Badge variant="emerald" className="mb-6 px-3 py-1 text-xs">
                 <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Software Engineer · Enterprise &amp; FinTech Systems</span>
+                <span>
+                  Software Engineer · Enterprise &amp; FinTech Systems
+                </span>
               </Badge>
             </motion.div>
 
@@ -65,11 +71,18 @@ export function HeroSection() {
               {...fadeUp(0.12)}
               className="mt-6 max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed"
             >
-              I&apos;m <strong className="font-semibold text-foreground">{PROFILE.name}</strong>—a
-              Software Engineer combining a{" "}
-              <span className="text-foreground font-medium">B.Sc. in Software Engineering</span>{" "}
+              I&apos;m{" "}
+              <strong className="font-semibold text-foreground">
+                {PROFILE.name}
+              </strong>
+              —a Software Engineer combining a{" "}
+              <span className="text-foreground font-medium">
+                B.Sc. in Software Engineering
+              </span>{" "}
               and a{" "}
-              <span className="text-foreground font-medium">B.A. in Accounting</span>{" "}
+              <span className="text-foreground font-medium">
+                B.A. in Accounting
+              </span>{" "}
               to architect enterprise platforms, court case management portals,
               and high-integrity financial systems.
             </motion.p>
@@ -82,7 +95,7 @@ export function HeroSection() {
                 href="#projects"
                 className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-sm shadow-emerald-500/25 transition-all hover:bg-emerald-400 active:scale-[0.99]"
               >
-                <span>Explore Case Studies</span>
+                <span>Explore Projects</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
 
@@ -139,7 +152,7 @@ export function HeroSection() {
                     ICCMS &amp; ERMS — Perago Systems
                   </div>
                   <div className="mt-0.5 text-muted-foreground">
-                    iccms-apps &amp; iccms-services · Public Court Portal
+                    iccms-apps &amp; iccms-services · Public & Court Portal
                   </div>
                 </div>
 

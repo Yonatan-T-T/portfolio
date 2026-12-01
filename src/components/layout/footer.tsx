@@ -18,7 +18,8 @@ export function Footer() {
             </span>
           </div>
           <p className="mt-1.5 text-xs text-muted-foreground">
-            Software Engineer · Bridging Enterprise Architecture &amp; Financial Precision.
+            Software Engineer · Bridging Enterprise Architecture &amp; Financial
+            Precision.
           </p>
         </div>
 

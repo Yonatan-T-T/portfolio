@@ -1,8 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "outline" | "ghost";
   size?: "sm" | "md" | "lg";
 }
@@ -25,12 +24,12 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           size === "sm" && "h-9 px-3.5 text-xs",
           size === "md" && "h-10 px-5 text-sm",
           size === "lg" && "h-12 px-6 text-sm",
-          className
+          className,
         )}
         {...props}
       />
     );
-  }
+  },
 );
 
 Button.displayName = "Button";
