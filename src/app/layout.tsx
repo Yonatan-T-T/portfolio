@@ -60,6 +60,20 @@ const themeInitScript = `
 })();
 `;
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Yonatan Teshome Tilahun",
+  jobTitle: "Software Engineer",
+  email: "mailto:yonatan12tilahun@gmail.com",
+  telephone: "+251-933-68-20-59",
+  sameAs: ["https://github.com/Yonatan-T-T"],
+  alumniOf: [
+    "HiLCoE School of Computer Science and Technology",
+    "St. Mary’s University",
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -69,6 +83,10 @@ export default function RootLayout({
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
       </head>
       <body
         className={`${plusJakarta.variable} ${jetbrainsMono.variable} font-sans min-h-screen bg-background text-foreground`}

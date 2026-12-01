@@ -3,6 +3,7 @@
 import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
+  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   ExternalLink,
@@ -16,13 +17,36 @@ import type { ProjectCaseStudy } from "@/data/portfolio";
 interface ProjectModalProps {
   project: ProjectCaseStudy | null;
   onClose: () => void;
+  onSelectProject?: (project: ProjectCaseStudy) => void;
+  allProjects?: ProjectCaseStudy[];
 }
 
-export function ProjectModal({ project, onClose }: ProjectModalProps) {
+export function ProjectModal({
+  project,
+  onClose,
+  onSelectProject,
+  allProjects = [],
+}: ProjectModalProps) {
+  const currentIndex = project
+    ? allProjects.findIndex((p) => p.id === project.id)
+    : -1;
+  const prevProject =
+    currentIndex > 0 ? allProjects[currentIndex - 1] : null;
+  const nextProject =
+    currentIndex >= 0 && currentIndex < allProjects.length - 1
+      ? allProjects[currentIndex + 1]
+      : null;
+
   useEffect(() => {
     if (!project) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (e.key === "ArrowLeft" && prevProject && onSelectProject) {
+        onSelectProject(prevProject);
+      }
+      if (e.key === "ArrowRight" && nextProject && onSelectProject) {
+        onSelectProject(nextProject);
+      }
     };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
@@ -30,7 +54,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [project, onClose]);
+  }, [project, onClose, prevProject, nextProject, onSelectProject]);
 
   return (
     <AnimatePresence>
@@ -52,6 +76,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           {/* Modal Card */}
           <motion.div
+            key={project.id}
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -158,11 +183,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </h4>
                 <div className="mt-2.5 flex flex-wrap gap-1.5">
                   {project.techStack.map((tech) => (
-                    <Badge
-                      key={tech}
-                      variant="outline"
-                      className="font-mono text-xs"
-                    >
+                    <Badge key={tech} variant="outline" className="font-mono text-xs">
                       {tech}
                     </Badge>
                   ))}
@@ -170,7 +191,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
             </div>
 
-            {/* Footer Links */}
+            {/* Footer Links & Prev/Next Case Study Navigation */}
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
               <div className="flex flex-wrap items-center gap-3">
                 {project.confidential && (
@@ -204,13 +225,28 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 )}
               </div>
 
-              <button
-                type="button"
-                onClick={onClose}
-                className="text-xs font-medium text-muted-foreground hover:text-foreground"
-              >
-                Close
-              </button>
+              {onSelectProject && (prevProject || nextProject) && (
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={!prevProject}
+                    onClick={() => prevProject && onSelectProject(prevProject)}
+                    className="inline-flex items-center gap-1 rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-emerald-500/40 disabled:pointer-events-none disabled:opacity-40"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                    <span>Prev</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!nextProject}
+                    onClick={() => nextProject && onSelectProject(nextProject)}
+                    className="inline-flex items-center gap-1 rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-emerald-500/40 disabled:pointer-events-none disabled:opacity-40"
+                  >
+                    <span>Next</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              )}
             </div>
           </motion.div>
         </div>

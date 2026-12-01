@@ -276,6 +276,8 @@ export function ProjectsSection() {
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
+        onSelectProject={setSelectedProject}
+        allProjects={PROJECTS}
       />
     </section>
   );
